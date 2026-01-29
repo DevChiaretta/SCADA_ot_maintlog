@@ -1,0 +1,155 @@
+{% load static %}
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SCADA OT MaintLog – Public Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'dashboard/styles.css' %}">
+</head>
+
+<body>
+  <div class="bg">
+    <div class="noise"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <div class="title">SCADA OT MaintLog</div>
+        <div class="subtitle">Public demo • Read-only • Nessun dato reale</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill" id="connPill">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">Connessione…</span>
+      </div>
+
+      <a class="btn ghost" href="/admin/" target="_blank" rel="noreferrer">
+        Admin
+      </a>
+      <a class="btn" href="/api/reports/workorders.csv" target="_blank" rel="noreferrer">
+        Export CSV
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Stato impianto</h1>
+        <p class="lead">
+          Vista “supervisione light”: allarmi, work orders e ultima attività.
+        </p>
+      </div>
+
+      <div class="filters">
+        <label class="select">
+          <span>Plant</span>
+          <select id="plantSelect">
+            <option value="">Tutti</option>
+          </select>
+        </label>
+
+        <label class="select">
+          <span>Severità</span>
+          <select id="sevSelect">
+            <option value="">Tutte</option>
+            <option value="TRIP">TRIP</option>
+            <option value="ALARM">ALARM</option>
+            <option value="WARN">WARN</option>
+            <option value="INFO">INFO</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="kpi-label">Allarmi attivi</div>
+        <div class="kpi-value" id="kpiAlarms">—</div>
+        <div class="kpi-foot" id="kpiAlarmsHint">—</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-label">Work orders aperti</div>
+        <div class="kpi-value" id="kpiWos">—</div>
+        <div class="kpi-foot" id="kpiWosHint">—</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="kpi-label">Ultimo aggiornamento</div>
+        <div class="kpi-value small" id="kpiUpdated">—</div>
+        <div class="kpi-foot">auto-refresh ogni <span class="mono">5s</span></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Allarmi attivi <span class="muted">(Top 8)</span></h2>
+          <span class="tag" id="alarmsTag">—</span>
+        </div>
+
+        <div class="tablewrap">
+          <table class="table" id="alarmsTable">
+            <thead>
+              <tr>
+                <th>Sev</th>
+                <th>Plant / Asset</th>
+                <th>Messaggio</th>
+                <th class="right">Ora</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="skeleton"><td colspan="4">Caricamento…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Work orders <span class="muted">(Top 8)</span></h2>
+          <span class="tag" id="wosTag">—</span>
+        </div>
+
+        <div class="tablewrap">
+          <table class="table" id="wosTable">
+            <thead>
+              <tr>
+                <th>Stato</th>
+                <th>Plant / Asset</th>
+                <th>Titolo</th>
+                <th class="right">Aperto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="skeleton"><td colspan="4">Caricamento…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span class="muted">
+        Demo portfolio • UI “supervisione light” • Django + DRF • Read-only public mode
+      </span>
+      <span class="muted mono" id="buildInfo">v0.1</span>
+    </footer>
+  </main>
+
+  <script src="{% static 'dashboard/app.js' %}"></script>
+</body>
+</html>
